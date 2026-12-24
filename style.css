@@ -13,7 +13,7 @@
   --danger-color: #fb7185;
   --success-color: #34d399;
   --gold-color: #fbbf24;
-  --active-accent: var(--solid-color);
+  --active-accent: var(--solid-color); 
   --active-glow: var(--solid-glow);
 }
 
