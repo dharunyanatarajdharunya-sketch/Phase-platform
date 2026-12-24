@@ -1,5 +1,5 @@
 # G0039: Phase Platform
-
+ 
 A complete 2D HTML5 Canvas platformer where switching between **Solid** and **Ghost** dimensions is the core mechanic.
 
 ## Dimension Mechanics
