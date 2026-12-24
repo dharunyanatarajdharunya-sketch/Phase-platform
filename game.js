@@ -9,7 +9,7 @@
   // --------------------------------------------------------------------------
   // Constants & Configuration
   // --------------------------------------------------------------------------
-  const PHASE = Object.freeze({  
+  const PHASE = Object.freeze({   
     SOLID: 'solid',
     GHOST: 'ghost',
   });
