@@ -12,7 +12,7 @@
       <rect x="0" y="0" width="64" height="128"/>
     </clipPath>
     <clipPath id="rightHalf">
-      <rect x="64" y="0" width="64" height="128"/>
+      <rect x="64" y="0" width="64" height="128"/> 
     </clipPath>
   </defs>
   <rect width="128" height="128" rx="24" fill="#080d1e"/>
