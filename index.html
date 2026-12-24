@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G0039: Phase Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="phase-solid">
+  <div id="game-wrapper">
+    <canvas id="game-canvas" aria-label="G0039 Phase Platform Game Canvas"></canvas>
+
+    <!-- Gameplay HUD -->
+    <header id="hud" class="hidden" aria-label="Game Heads Up Display">
+      <div class="hud-group hud-left">
+        <div class="hud-brand">
+          <span class="hud-code">G0039</span>
+          <span class="hud-title">PHASE PLATFORM</span>
+        </div>
+        <div class="hud-pill" id="hud-level">LVL 1: PHASE TRAINING</div>
+        <div class="hud-lives" id="hud-lives" title="Lives Remaining" aria-label="Lives Remaining">
+          <span class="life-pip active"></span>
+          <span class="life-pip active"></span>
+          <span class="life-pip active"></span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div id="hud-phase-badge" class="phase-badge solid">
+          <span class="phase-dot"></span>
+          <span id="hud-phase-text">SOLID</span>
+          <span class="key-hint">[E]</span>
+        </div>
+        <div class="hud-pill hud-timer" id="hud-timer" title="Countdown Timer">03:00</div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="hud-pill hud-stat">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-val">0</span>
+        </div>
+        <div class="hud-pill hud-stat">
+          <span class="crystal-icon" aria-hidden="true">◆</span>
+          <span id="hud-crystals" class="stat-val">0 / 6</span>
+        </div>
+        <button id="btn-hud-mute" class="hud-icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-hud-restart" class="hud-icon-btn" type="button" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+        <button id="btn-hud-pause" class="hud-icon-btn" type="button" title="Pause Game (ESC)" aria-label="Pause Game">⏸</button>
+      </div>
+    </header>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls" class="hidden" aria-label="Touch Controls">
+      <div class="touch-cluster touch-left">
+        <button id="touch-left" class="touch-btn dir-btn" type="button" aria-label="Move Left">◀</button>
+        <button id="touch-right" class="touch-btn dir-btn" type="button" aria-label="Move Right">▶</button>
+      </div>
+      <div class="touch-cluster touch-right">
+        <button id="touch-phase" class="touch-btn phase-btn solid" type="button" aria-label="Switch Phase">
+          <span class="touch-phase-lbl">PHASE</span>
+          <span id="touch-phase-state" class="touch-phase-sub">SOLID</span>
+        </button>
+        <button id="touch-jump" class="touch-btn jump-btn" type="button" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+
+    <!-- 1. Main Menu Screen -->
+    <section id="screen-menu" class="overlay-screen" aria-label="Main Menu">
+      <div class="panel menu-panel">
+        <div class="menu-header">
+          <img src="assets/images/logo.svg" alt="Phase Platform Emblem" class="menu-logo" />
+          <div>
+            <div class="badge-code">PROJECT G0039</div>
+            <h1 class="game-heading">PHASE PLATFORM</h1>
+            <p class="game-tagline">Shift between Solid &amp; Ghost dimensions to conquer the cybernetic spire.</p>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <span class="stat-box-label">HIGH SCORE</span>
+            <span id="menu-high-score" class="stat-box-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">LEVELS UNLOCKED</span>
+            <span id="menu-unlocked" class="stat-box-value">1 / 2</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">AUDIO</span>
+            <button id="btn-menu-sound" class="inline-toggle-btn" type="button">ON</button>
+          </div>
+        </div>
+
+        <div class="dimension-legend">
+          <div class="legend-card solid">
+            <div class="legend-title">SOLID STATE</div>
+            <p>Stand on <strong class="c-solid">Blue Platforms</strong>. Blocked by Blue Barriers.</p>
+          </div>
+          <div class="legend-card ghost">
+            <div class="legend-title">GHOST STATE</div>
+            <p>Stand on <strong class="c-ghost">Purple Platforms</strong>. Pass through Blue Barriers.</p>
+          </div>
+        </div>
+
+        <div class="controls-strip">
+          <span><kbd>A</kbd> <kbd>D</kbd> / <kbd>◀</kbd> <kbd>▶</kbd> Move</span>
+          <span><kbd>SPACE</kbd> Jump</span>
+          <span><kbd>E</kbd> Switch Phase</span>
+          <span><kbd>R</kbd> Restart</span>
+          <span><kbd>ESC</kbd> Pause</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-play" class="btn btn-primary" type="button">PLAY</button>
+          <button id="btn-level-select" class="btn btn-secondary" type="button">LEVEL SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Level Selection Screen -->
+    <section id="screen-levels" class="overlay-screen hidden" aria-label="Level Selection">
+      <div class="panel levels-panel">
+        <div class="panel-header">
+          <div class="badge-code">SECTOR SELECT</div>
+          <h2>CHOOSE A LEVEL</h2>
+        </div>
+
+        <div class="level-cards">
+          <article class="level-card" id="card-level-1">
+            <div class="level-card-top">
+              <span class="level-num">LEVEL 01</span>
+              <span class="level-diff easy">TRAINING</span>
+            </div>
+            <h3>PHASE TRAINING</h3>
+            <p>Master Solid and Ghost switching across barriers and dimensional platforms.</p>
+            <div class="level-meta">
+              <span>Best Score: <strong id="lvl1-best-score">0</strong></span>
+              <span>Crystals: <strong id="lvl1-best-crystals">0 / 6</strong></span>
+            </div>
+            <button id="btn-play-lvl1" class="btn btn-primary" type="button">PLAY LEVEL 1</button>
+          </article>
+
+          <article class="level-card" id="card-level-2">
+            <div class="level-card-top">
+              <span class="level-num">LEVEL 02</span>
+              <span class="level-diff medium">CHALLENGE</span>
+            </div>
+            <h3>PHASE CHALLENGE</h3>
+            <p>Conquer moving platforms, dual barriers, laser drones, and a strict countdown.</p>
+            <div class="level-meta">
+              <span>Best Score: <strong id="lvl2-best-score">0</strong></span>
+              <span>Crystals: <strong id="lvl2-best-crystals">0 / 10</strong></span>
+            </div>
+            <button id="btn-play-lvl2" class="btn btn-primary" type="button">PLAY LEVEL 2</button>
+            <div id="lvl2-lock-note" class="lock-note hidden">Complete Level 1 to unlock</div>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-levels-back" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pause Menu Screen -->
+    <section id="screen-pause" class="overlay-screen hidden" aria-label="Pause Menu">
+      <div class="panel modal-panel">
+        <div class="badge-code">SYSTEM HALTED</div>
+        <h2>GAME PAUSED</h2>
+        <p id="pause-subtitle" class="modal-subtitle">Level 1 — Phase Training</p>
+
+        <div class="btn-stack">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART LEVEL</button>
+          <button id="btn-pause-sound" class="btn btn-secondary" type="button">SOUND: ON</button>
+          <button id="btn-pause-levels" class="btn btn-ghost" type="button">LEVEL SELECT</button>
+          <button id="btn-pause-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Level Completed Screen -->
+    <section id="screen-complete" class="overlay-screen hidden" aria-label="Level Completed">
+      <div class="panel modal-panel">
+        <div class="badge-code success">PORTAL REACHED</div>
+        <h2>LEVEL COMPLETED!</h2>
+        <p id="complete-subtitle" class="modal-subtitle">Phase Training Cleared</p>
+
+        <div class="summary-grid">
+          <div class="summary-row"><span>Crystals Collected</span><strong id="complete-crystals">0 / 6</strong></div>
+          <div class="summary-row"><span>Time Remaining</span><strong id="complete-time">00:00</strong></div>
+          <div class="summary-row"><span>Time &amp; Life Bonus</span><strong id="complete-bonus">+0</strong></div>
+          <div class="summary-row total"><span>Level Score</span><strong id="complete-score">0</strong></div>
+        </div>
+        <div id="complete-new-best" class="new-best-banner hidden">★ NEW HIGH SCORE ★</div>
+
+        <div class="btn-stack">
+          <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+          <button id="btn-complete-restart" class="btn btn-secondary" type="button">RESTART</button>
+          <button id="btn-complete-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Game Over Screen -->
+    <section id="screen-gameover" class="overlay-screen hidden" aria-label="Game Over">
+      <div class="panel modal-panel danger-panel">
+        <div class="badge-code danger">SIGNAL LOST</div>
+        <h2>GAME OVER</h2>
+        <p id="gameover-reason" class="modal-subtitle">You ran out of lives.</p>
+
+        <div class="summary-grid">
+          <div class="summary-row"><span>Score Reached</span><strong id="gameover-score">0</strong></div>
+          <div class="summary-row"><span>Crystals Collected</span><strong id="gameover-crystals">0</strong></div>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btn-gameover-restart" class="btn btn-primary" type="button">RESTART</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary" type="button">LEVEL SELECT</button>
+          <button id="btn-gameover-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final Victory Screen -->
+    <section id="screen-victory" class="overlay-screen hidden" aria-label="Final Victory">
+      <div class="panel modal-panel victory-panel">
+        <div class="badge-code victory">ALL SECTORS CLEARED</div>
+        <h2>DIMENSION MASTERED!</h2>
+        <p class="modal-subtitle">You conquered both Solid and Ghost realms in G0039: Phase Platform.</p>
+
+        <div class="summary-grid">
+          <div class="summary-row"><span>Level 2 Score</span><strong id="victory-level-score">0</strong></div>
+          <div class="summary-row"><span>Crystals This Run</span><strong id="victory-crystals">0 / 10</strong></div>
+          <div class="summary-row"><span>Total Best Score</span><strong id="victory-total-best">0</strong></div>
+          <div class="summary-row total"><span>Campaign Score</span><strong id="victory-total-score">0</strong></div>
+        </div>
+        <div id="victory-new-best" class="new-best-banner hidden">★ NEW CAMPAIGN RECORD ★</div>
+
+        <div class="btn-stack">
+          <button id="btn-victory-replay" class="btn btn-primary" type="button">PLAY AGAIN</button>
+          <button id="btn-victory-levels" class="btn btn-secondary" type="button">LEVEL SELECT</button>
+          <button id="btn-victory-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
