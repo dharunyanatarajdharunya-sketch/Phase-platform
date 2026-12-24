@@ -14,7 +14,7 @@
     GHOST: 'ghost',
   });
 
-  const GAME_STATE = Object.freeze({
+  const GAME_STATE = Object.freeze({ 
     MENU: 'menu',
     LEVEL_SELECT: 'level_select',
     PLAYING: 'playing',
