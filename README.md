@@ -7,7 +7,7 @@ A complete 2D HTML5 Canvas platformer where switching between **Solid** and **Gh
 - **SOLID STATE (Blue / Cyan):**
   - Stand on **Solid** (blue) and **Neutral** (slate) platforms. 
   - Blocked by **Solid** (blue) energy barriers. 
-  - Pass safely through **Ghost** (purple) barriers and platforms.
+  - Pass safely through **Ghost** (purple) barriers and platforms. 
 - **GHOST STATE (Purple / Magenta):**
   - Stand on **Ghost** (purple) and **Neutral** (slate) platforms.
   - Pass safely through **Solid** (blue) barriers and platforms.
